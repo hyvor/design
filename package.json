@@ -47,7 +47,7 @@
 		"!dist/**/*.spec.*"
 	],
 	"peerDependencies": {
-		"@sveltejs/kit": "^2.70.3",
+		"@sveltejs/kit": "^2.70.3 || ^3.0.0",
 		"svelte": "^5.57.0"
 	},
 	"devDependencies": {

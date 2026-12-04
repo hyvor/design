@@ -60,6 +60,12 @@
 	</TableRow>
 
 	<TableRow>
+		<div><code>fontSize</code></div>
+		<div><code>14px</code></div>
+		<div>The font size of the message.</div>
+	</TableRow>
+
+	<TableRow>
 		<div><code>padding</code></div>
 		<div><code>null</code></div>
 		<div>The padding of the icon message container.</div>

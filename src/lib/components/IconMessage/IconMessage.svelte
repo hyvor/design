@@ -8,6 +8,7 @@
 		size?: 'small' | 'medium' | 'large';
 		icon?: Component;
 		iconSize?: number;
+		fontSize?: string;
 		padding?: number;
 		empty?: boolean;
 		error?: boolean;
@@ -28,6 +29,7 @@
 		size = 'medium',
 		icon,
 		iconSize,
+		fontSize = '14px',
 		padding,
 		empty = false,
 		error = false,
@@ -90,7 +92,7 @@
 		<config.icon size={config.iconSize + 'px'} />
 	</div>
 
-	<div class="message">
+	<div class="message" style:font-size={fontSize}>
 		{#if children}
 			{@render children()}
 		{:else if typeof config.message === 'string'}

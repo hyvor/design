@@ -35,6 +35,9 @@
 	let showTimeout: ReturnType<typeof setTimeout>;
 	const tooltipId = $props.id();
 
+	const VIEWPORT_MARGIN = 8;
+	const CARET_EDGE_OFFSET = 14;
+
 	function positionTooltip() {
 		if (wrap && tooltipEl && show) {
 			const wrapRect = wrap.getBoundingClientRect();
@@ -47,7 +50,18 @@
 				const leftVal = wrapRect.left + wrapRect.width / 2 - tooltipRect.width / 2;
 
 				top = position === 'top' ? topVal : wrapRect.bottom + 10;
-				left = leftVal;
+
+				// keep the tooltip inside the viewport horizontally
+				const maxLeft = document.documentElement.clientWidth - tooltipRect.width - VIEWPORT_MARGIN;
+				left = Math.max(VIEWPORT_MARGIN, Math.min(leftVal, maxLeft));
+
+				// keep the caret pointing at the center of the trigger
+				const wrapCenter = wrapRect.left + wrapRect.width / 2;
+				const caretLeft = Math.max(
+					CARET_EDGE_OFFSET,
+					Math.min(wrapCenter - left, tooltipRect.width - CARET_EDGE_OFFSET)
+				);
+				tooltipEl.style.setProperty('--caret-left', caretLeft + 'px');
 			}
 
 			if (position === 'left' || position === 'right') {
@@ -153,6 +167,7 @@
 
 	.tooltip {
 		position: fixed;
+		width: max-content;
 		background-color: var(--local-bg);
 		color: var(--local-color);
 		padding: 8px 20px;
@@ -169,14 +184,14 @@
 	.tooltip.top:after {
 		top: 100%;
 		border-top-color: var(--local-bg);
-		left: 50%;
+		left: var(--caret-left, 50%);
 		transform: translateX(-50%);
 	}
 
 	.tooltip.bottom:after {
 		bottom: 100%;
 		border-bottom-color: var(--local-bg);
-		left: 50%;
+		left: var(--caret-left, 50%);
 		transform: translateX(-50%);
 	}
 

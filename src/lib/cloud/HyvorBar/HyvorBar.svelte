@@ -2,7 +2,7 @@
 	import BarUser from './BarUser.svelte';
 	import BarProducts from './BarProducts/BarProducts.svelte';
 	import BarSupport from './BarSupport.svelte';
-	import { initBar, type BarConfig } from './bar.js';
+	import { initBar, setBarMinimal, type BarConfig } from './bar.js';
 	import BarUpdates from './BarUpdates.svelte';
 	import IconCaretDownFill from '@hyvor/icons/IconCaretDownFill';
 	import BarNotice from './BarNotice/BarNotice.svelte';
@@ -24,6 +24,13 @@
 		// defaults to instance + '/api/public/logo/' + product + '.svg'
 		// recommended to use this for self-hostable products
 		logo?: string;
+
+		/**
+		 * Only shows the logo/name, organization switcher, and user dropdown.
+		 * Product switcher, support, updates, notices are hidden and
+		 * their API calls are skipped.
+		 */
+		minimal?: boolean;
 	}
 
 	const { instance, deployment, component, organization } = $derived(getCloudContext());
@@ -31,7 +38,8 @@
 	let {
 		url = '/console',
 		logo = `${instance}/api/public/logo/${component}.svg`,
-		config = {}
+		config = {},
+		minimal = false
 	}: Props = $props();
 
 	let mobileShow = $state(false);
@@ -55,6 +63,10 @@
 			mobileShow = !mobileShow;
 		}
 	}
+
+	$effect.pre(() => {
+		setBarMinimal(minimal);
+	});
 
 	cloudContextId.subscribe((id) => {
 		if (id === 0) return; // CloudContext.svelte updates on each change (including first) to 1
@@ -82,28 +94,32 @@
 			</a>
 
 			{#if deployment === 'cloud'}
-				<BarProducts mobile={mobileShow} />
+				{#if !minimal}
+					<BarProducts mobile={mobileShow} />
+				{/if}
 
 				{#if organization}
 					<BarOrganization />
 				{/if}
-				<BarLicense name={getName()} />
+				{#if !minimal}
+					<BarLicense name={getName()} />
+				{/if}
 			{/if}
 		</div>
 		<div class="center"></div>
 		<div class="right">
-			{#if deployment === 'cloud'}
+			{#if deployment === 'cloud' && !minimal}
 				<BarNotice />
 			{/if}
 
 			<div class="hidden-on-mobile">
-				{#if deployment === 'cloud'}
+				{#if deployment === 'cloud' && !minimal}
 					<BarSupport config={configComplete} mobile={mobileShow} />
 					<BarUpdates />
 				{/if}
 			</div>
 
-			{#if deployment === 'cloud'}
+			{#if deployment === 'cloud' && !minimal}
 				<div class="mobile">
 					<IconCaretDownFill />
 				</div>

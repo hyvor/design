@@ -21,7 +21,7 @@
 	}
 </script>
 
-<div class="hds-code-block">
+<div class="hds-code-block" data-colors={colors}>
 	<div class="copy-button">
 		<Button color="input" size="x-small" onclick={copyToClipboard}>
 			<IconCopy size={10} />

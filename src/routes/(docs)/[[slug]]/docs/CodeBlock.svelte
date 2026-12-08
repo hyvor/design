@@ -31,6 +31,25 @@
 `}
 />
 
+<h2 id="colors">Colors</h2>
+
+<p>
+	Set <code>colors</code> to <code>light</code> or <code>dark</code> to force a mode. Default is
+	<code>auto</code> (follows the page).
+</p>
+
+<CodeBlock
+	code={`
+<CodeBlock colors="dark" code="const x = 10;" language="js" />
+<CodeBlock colors="light" code="const x = 10;" language="js" />
+`}
+/>
+
+<CodeResult>
+	<CodeBlock colors="dark" code="const x = 10;" language="js" />
+	<CodeBlock colors="light" code="const x = 10;" language="js" />
+</CodeResult>
+
 <h2 id="tabbed-code-block">Tabbed Code Block</h2>
 
 <CodeBlock

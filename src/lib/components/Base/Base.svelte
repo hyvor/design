@@ -244,6 +244,10 @@
 		background-color: #f4f2f0 !important;
 	}
 
+	:global(.hds-code-block[data-colors='dark'] pre) {
+		background-color: var(--shiki-dark-bg) !important;
+	}
+
 	:global(.hds-code-block pre code) {
 		all: unset;
 		font-size: 14px;

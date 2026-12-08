@@ -8,9 +8,10 @@
 	interface Props {
 		code: string;
 		language?: Language | null;
+		colors?: 'light' | 'dark' | 'auto';
 	}
 
-	let { code, language = 'html' }: Props = $props();
+	let { code, language = 'html', colors = 'auto' }: Props = $props();
 
 	let sanitizedCode = $derived(sanitizeLines(code));
 
@@ -26,7 +27,7 @@
 			<IconCopy size={10} />
 		</Button>
 	</div>
-	{@html await highlightCode(sanitizedCode, language)}
+	{@html await highlightCode(sanitizedCode, language, colors)}
 </div>
 
 <style>

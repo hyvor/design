@@ -42,14 +42,18 @@ export function sanitizeLines(code) {
 /**
  * @param {string} code
  * @param {import('./types.codeblock.ts').Language | null} language
+ * @param {'light' | 'dark' | 'auto'} [colors] force a color mode (default: follows the page mode)
  * @returns {Promise<string>}
  */
-export async function highlightCode(code, language) {
+export async function highlightCode(code, language, colors = 'auto') {
+	const light = 'vitesse-light';
+	const dark = 'nord';
+
 	return await codeToHtml(code, {
 		lang: language || 'text',
 		themes: {
-			light: 'vitesse-light',
-			dark: 'nord'
+			light: colors === 'dark' ? dark : light,
+			dark: colors === 'light' ? light : dark
 		}
 	});
 }

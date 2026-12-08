@@ -31,7 +31,18 @@ interface BarResponse {
 	last_read_updates_at: number | null;
 }
 
+// set by HyvorBar when `minimal` is enabled. Skips the init API call
+let minimalMode = false;
+
+export function setBarMinimal(minimal: boolean) {
+	minimalMode = minimal;
+}
+
 export async function initBar() {
+	if (minimalMode) {
+		return;
+	}
+
 	const { user, organization, instance, component, deployment } = getCloudContext();
 
 	if (deployment !== 'cloud') {

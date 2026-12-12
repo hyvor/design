@@ -53,11 +53,6 @@ export async function run(argv: string[]) {
 		process.exit(1);
 	}
 
-	if (!process.env.ANTHROPIC_API_KEY) {
-		console.error('ANTHROPIC_API_KEY is not set.');
-		process.exit(1);
-	}
-
 	const { config, root } = loadConfig(args.config);
 	const model = process.env.ANTHROPIC_MODEL || config.model || DEFAULT_MODEL;
 	const anthropic = new Anthropic();

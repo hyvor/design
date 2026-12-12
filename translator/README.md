@@ -57,6 +57,9 @@ file, e.g. to temporarily disable a translatable.
 
 ```bash
 export ANTHROPIC_API_KEY=your_api_key_here
+# or, instead of an API key, any other auth the Anthropic SDK supports,
+# e.g. Workload Identity (ANTHROPIC_FEDERATION_RULE_ID, ANTHROPIC_ORGANIZATION_ID,
+# ANTHROPIC_IDENTITY_TOKEN_FILE, ...)
 
 # translate everything
 hyvor-translator

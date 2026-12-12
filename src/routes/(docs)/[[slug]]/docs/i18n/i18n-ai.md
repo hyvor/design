@@ -12,6 +12,11 @@ Then, set up a JSON config file (recommended to add this to the project root):
 
 ```json
 {
+	"languages": [
+		{ "code": "fr", "name": "French" },
+		{ "code": "de", "name": "German" },
+		{ "code": "es", "name": "Spanish" }
+	],
 	"translatables": [
 		{
 			"source": "frontend/src/locales/en.json",

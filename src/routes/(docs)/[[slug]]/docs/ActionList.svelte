@@ -243,7 +243,7 @@
 	For single selections, set <code>selection="single"</code> in the
 	<code>{'<ActionList>'}</code>
 	component. Then, use the <code>selected</code> property and the
-	<code>on:select</code>
+	<code>onselect</code>
 	events of the <code>{'<ActionListItem>'}</code> component to manage the selected item.
 </p>
 
@@ -252,19 +252,19 @@
     <ActionList selection="single">
         <ActionListItem 
             selected={current === 1}
-            on:select={() => current = 1}
+            onselect={() => current = 1}
         >
             Option 1
         </ActionListItem>
         <ActionListItem 
             selected={current === 2}
-            on:select={() => current = 2}
+            onselect={() => current = 2}
         >
             Option 2
         </ActionListItem>
         <ActionListItem 
             selected={current === 3}
-            on:select={() => current = 3}
+            onselect={() => current = 3}
         >
             Option 3
         </ActionListItem>
@@ -275,9 +275,9 @@
 
 <CodeResult white>
 	<ActionList selection="single">
-		<ActionListItem selected={x1 === 1} on:select={() => (x1 = 1)}>Option 1</ActionListItem>
-		<ActionListItem selected={x1 === 2} on:select={() => (x1 = 2)}>Option 2</ActionListItem>
-		<ActionListItem selected={x1 === 3} on:select={() => (x1 = 3)}>Option 3</ActionListItem>
+		<ActionListItem selected={x1 === 1} onselect={() => (x1 = 1)}>Option 1</ActionListItem>
+		<ActionListItem selected={x1 === 2} onselect={() => (x1 = 2)}>Option 2</ActionListItem>
+		<ActionListItem selected={x1 === 3} onselect={() => (x1 = 3)}>Option 3</ActionListItem>
 	</ActionList>
 </CodeResult>
 
@@ -287,9 +287,9 @@
 
 <CodeResult white>
 	<ActionList selection="single" selectionAlign="end">
-		<ActionListItem selected={x11 === 1} on:select={() => (x11 = 1)}>Option 1</ActionListItem>
-		<ActionListItem selected={x11 === 2} on:select={() => (x11 = 2)}>Option 2</ActionListItem>
-		<ActionListItem selected={x11 === 3} on:select={() => (x11 = 3)}>Option 3</ActionListItem>
+		<ActionListItem selected={x11 === 1} onselect={() => (x11 = 1)}>Option 1</ActionListItem>
+		<ActionListItem selected={x11 === 2} onselect={() => (x11 = 2)}>Option 2</ActionListItem>
+		<ActionListItem selected={x11 === 3} onselect={() => (x11 = 3)}>Option 3</ActionListItem>
 	</ActionList>
 </CodeResult>
 
@@ -306,7 +306,7 @@
         {#each [1,2,3] as value}
             <ActionListItem 
                 selected={x2.includes(value)}
-                on:select={() => {
+                onselect={() => {
                     if (x2.includes(value)) {
                         x2 = x2.filter(x => x !== value);
                     } else {
@@ -327,7 +327,7 @@
 		{#each [1, 2, 3] as value}
 			<ActionListItem
 				selected={x2.includes(value)}
-				on:select={() => {
+				onselect={() => {
 					if (x2.includes(value)) {
 						x2 = x2.filter((x) => x !== value);
 					} else {
@@ -350,7 +350,7 @@
 		{#each [1, 2, 3] as value}
 			<ActionListItem
 				selected={x22.includes(value)}
-				on:select={() => {
+				onselect={() => {
 					if (x22.includes(value)) {
 						x22 = x22.filter((x) => x !== value);
 					} else {
@@ -427,15 +427,15 @@
 <CodeResult white>
 	<ActionList>
 		<ActionListGroup title="Single" selection="single">
-			<ActionListItem selected={x3 === 1} on:select={() => (x3 = 1)}>Option 1</ActionListItem>
-			<ActionListItem selected={x3 === 2} on:select={() => (x3 = 2)}>Option 2</ActionListItem>
+			<ActionListItem selected={x3 === 1} onselect={() => (x3 = 1)}>Option 1</ActionListItem>
+			<ActionListItem selected={x3 === 2} onselect={() => (x3 = 2)}>Option 2</ActionListItem>
 		</ActionListGroup>
 
 		<ActionListGroup title="Multi" divider selection="multi">
 			{#each [1, 2] as value}
 				<ActionListItem
 					selected={x4.includes(value)}
-					on:select={() => {
+					onselect={() => {
 						if (x4.includes(value)) {
 							x4 = x4.filter((x) => x !== value);
 						} else {

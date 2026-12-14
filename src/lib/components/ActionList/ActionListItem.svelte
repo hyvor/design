@@ -1,8 +1,6 @@
 <script lang="ts">
-	import { createBubbler, handlers } from 'svelte/legacy';
-
-	const bubble = createBubbler();
-	import { getContext, createEventDispatcher } from 'svelte';
+	import type { HTMLAttributes } from 'svelte/elements';
+	import { getContext } from 'svelte';
 	import Selected from './Selected.svelte';
 
 	const selection: () => 'none' | 'single' | 'multi' = getContext('action-list-selection');
@@ -16,7 +14,8 @@
 		children?: import('svelte').Snippet;
 		description?: import('svelte').Snippet;
 		end?: import('svelte').Snippet;
-		[key: string]: any;
+		onselect?: () => void;
+		wrapProps?: HTMLAttributes<HTMLElement>;
 	}
 
 	let {
@@ -27,29 +26,30 @@
 		children,
 		description,
 		end,
-		...rest
+		onselect,
+		wrapProps = {}
 	}: Props = $props();
 
-	const dispatch = createEventDispatcher();
-
-	function handleClick() {
-		dispatch('select');
+	function handleSelect() {
+		if (disabled) return;
+		onselect?.();
 	}
 </script>
 
 <div
 	class="action-list-item"
 	class:disabled
+	aria-disabled={disabled}
 	class:danger={type === 'danger'}
-	onclick={handlers(handleClick, bubble('click'))}
+	onclick={handleSelect}
 	role="button"
 	tabindex="0"
 	onkeyup={(e) => {
 		if (e.key === 'Enter') {
-			handleClick();
+			handleSelect();
 		}
 	}}
-	{...rest}
+	{...wrapProps}
 >
 	{#if selectionAlign() === 'start'}
 		<Selected selection={selection()} bind:selected />

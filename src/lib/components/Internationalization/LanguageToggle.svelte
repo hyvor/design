@@ -82,7 +82,7 @@
 		{#snippet content()}
 			<ActionList>
 				{#each i18n.languages as language (language.code)}
-					<ActionListItem on:click={() => handleClick(language)}>
+					<ActionListItem onselect={() => handleClick(language)}>
 						{#snippet start()}
 							<span class="flag">{language.flag}</span>
 						{/snippet}

@@ -81,10 +81,7 @@
 		{#if orgs}
 			<ActionList selection="single">
 				{#each getLoadedOrganizations() as org}
-					<ActionListItem
-						on:select={() => handleSwitch(org)}
-						selected={organization?.id === org.id}
-					>
+					<ActionListItem onselect={() => handleSwitch(org)} selected={organization?.id === org.id}>
 						{org.name}
 						{#snippet end()}
 							<span class="role">

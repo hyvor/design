@@ -82,7 +82,7 @@
 			<ActionList selection="single">
 				{#each getLoadedOrganizations() as org}
 					<ActionListItem
-						on:select={() => handleSwitch(org)}
+						onselect={() => handleSwitch(org)}
 						selected={organization?.id === org.id}
 					>
 						{org.name}

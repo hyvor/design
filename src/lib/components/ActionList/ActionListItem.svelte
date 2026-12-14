@@ -1,7 +1,5 @@
 <script lang="ts">
-	import { createBubbler } from 'svelte/legacy';
-
-	import { getContext, createEventDispatcher } from 'svelte';
+	import { getContext } from 'svelte';
 	import Selected from './Selected.svelte';
 
 	const selection: () => 'none' | 'single' | 'multi' = getContext('action-list-selection');
@@ -15,7 +13,7 @@
 		children?: import('svelte').Snippet;
 		description?: import('svelte').Snippet;
 		end?: import('svelte').Snippet;
-		[key: string]: any;
+		onselect?: () => void;
 	}
 
 	let {
@@ -26,28 +24,12 @@
 		children,
 		description,
 		end,
-		onclick,
-		...rest
+		onselect
 	}: Props = $props();
 
-	const dispatch = createEventDispatcher();
-
-	const bubble = createBubbler();
-	const bubbleClick = bubble('click');
-
-	function handleClick() {
-		dispatch('select');
-	}
-
-	function handleBubbledClick(e: Event) {
-		if (disabled) {
-			e.preventDefault();
-			e.stopPropagation();
-			return;
-		}
-		handleClick();
-		bubbleClick.call(e.currentTarget, e);
-		onclick?.(e as MouseEvent);
+	function handleSelect() {
+		if (disabled) return;
+		onselect?.();
 	}
 </script>
 
@@ -56,15 +38,14 @@
 	class:disabled
 	aria-disabled={disabled}
 	class:danger={type === 'danger'}
-	onclick={handleBubbledClick}
+	onclick={handleSelect}
 	role="button"
 	tabindex="0"
 	onkeyup={(e) => {
-		if (e.key === 'Enter' && !disabled) {
-			handleClick();
+		if (e.key === 'Enter') {
+			handleSelect();
 		}
 	}}
-	{...rest}
 >
 	{#if selectionAlign() === 'start'}
 		<Selected selection={selection()} bind:selected />

@@ -1,7 +1,6 @@
 <script lang="ts">
-	import { createBubbler, handlers } from 'svelte/legacy';
+	import { createBubbler } from 'svelte/legacy';
 
-	const bubble = createBubbler();
 	import { getContext, createEventDispatcher } from 'svelte';
 	import Selected from './Selected.svelte';
 
@@ -27,25 +26,41 @@
 		children,
 		description,
 		end,
+		onclick,
 		...rest
 	}: Props = $props();
 
 	const dispatch = createEventDispatcher();
 
+	const bubble = createBubbler();
+	const bubbleClick = bubble('click');
+
 	function handleClick() {
 		dispatch('select');
+	}
+
+	function handleBubbledClick(e: Event) {
+		if (disabled) {
+			e.preventDefault();
+			e.stopPropagation();
+			return;
+		}
+		handleClick();
+		bubbleClick.call(e.currentTarget, e);
+		onclick?.(e as MouseEvent);
 	}
 </script>
 
 <div
 	class="action-list-item"
 	class:disabled
+	aria-disabled={disabled}
 	class:danger={type === 'danger'}
-	onclick={handlers(handleClick, bubble('click'))}
+	onclick={handleBubbledClick}
 	role="button"
 	tabindex="0"
 	onkeyup={(e) => {
-		if (e.key === 'Enter') {
+		if (e.key === 'Enter' && !disabled) {
 			handleClick();
 		}
 	}}

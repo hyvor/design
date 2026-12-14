@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { HTMLAttributes } from 'svelte/elements';
 	import { getContext } from 'svelte';
 	import Selected from './Selected.svelte';
 
@@ -14,6 +15,7 @@
 		description?: import('svelte').Snippet;
 		end?: import('svelte').Snippet;
 		onselect?: () => void;
+		wrapProps?: HTMLAttributes<HTMLElement>;
 	}
 
 	let {
@@ -24,7 +26,8 @@
 		children,
 		description,
 		end,
-		onselect
+		onselect,
+		wrapProps = {}
 	}: Props = $props();
 
 	function handleSelect() {
@@ -46,6 +49,7 @@
 			handleSelect();
 		}
 	}}
+	{...wrapProps}
 >
 	{#if selectionAlign() === 'start'}
 		<Selected selection={selection()} bind:selected />

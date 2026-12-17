@@ -17,7 +17,7 @@
 	let changedTimes2 = $state(0);
 
 	let color3 = $state('#ff5722');
-	let paPosition: 'top' | 'bottom' | 'left' | 'right' = $state('bottom');
+	let paPosition: 'top' | 'bottom' | 'left' | 'right' | 'auto' = $state('auto');
 	let paAlign: 'start' | 'center' | 'end' = $state('start');
 </script>
 
@@ -103,7 +103,7 @@
 
 	<TableRow>
 		<div><code>position</code></div>
-		<div><code>bottom</code></div>
+		<div><code>auto</code></div>
 		<div>
 			Position of the picker popover relative to the swatch. One of:
 			<ul>
@@ -111,6 +111,10 @@
 				<li><code>bottom</code></li>
 				<li><code>left</code></li>
 				<li><code>right</code></li>
+				<li>
+					<code>auto</code> - opens below, or above when there is not enough space below the swatch in
+					the viewport
+				</li>
 			</ul>
 		</div>
 	</TableRow>
@@ -136,6 +140,7 @@
 			<Radio name="cpPosition" value="bottom" bind:group={paPosition}>Bottom</Radio>
 			<Radio name="cpPosition" value="left" bind:group={paPosition}>Left</Radio>
 			<Radio name="cpPosition" value="right" bind:group={paPosition}>Right</Radio>
+			<Radio name="cpPosition" value="auto" bind:group={paPosition}>Auto</Radio>
 		</InputGroup>
 	</SplitControl>
 

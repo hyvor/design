@@ -11,7 +11,7 @@
 		'aria-label'?: string;
 		alpha?: boolean;
 		align?: DropdownAlign;
-		position?: DropdownPosition;
+		position?: DropdownPosition | 'auto';
 		oninput?: (color: string) => void;
 		onchange?: (color: string) => void;
 	}
@@ -23,7 +23,7 @@
 		'aria-label': ariaLabel = '',
 		alpha = false,
 		align = 'start',
-		position = 'bottom',
+		position: positionProp = 'auto',
 		oninput,
 		onchange
 	}: Props = $props();
@@ -41,6 +41,16 @@
 	const GAP = 5;
 	const SPACE_AROUND = 15;
 
+	// 'auto': open below unless there isn't enough room under the swatch
+	// and there is more room above it
+	function resolveAutoPosition(triggerRect: DOMRect, height: number): 'top' | 'bottom' {
+		const spaceBelow = window.innerHeight - triggerRect.bottom - GAP - SPACE_AROUND;
+		const spaceAbove = triggerRect.top - GAP - SPACE_AROUND;
+		if (spaceBelow >= height) return 'bottom';
+		if (spaceAbove >= height) return 'top';
+		return spaceAbove > spaceBelow ? 'top' : 'bottom';
+	}
+
 	function updatePosition() {
 		if (!buttonElement || !wrapElement) return;
 
@@ -52,6 +62,9 @@
 
 		let top = triggerRect.bottom + GAP;
 		let left = triggerRect.left;
+
+		const position: DropdownPosition =
+			positionProp === 'auto' ? resolveAutoPosition(triggerRect, height) : positionProp;
 
 		if (position === 'bottom') {
 			top = triggerRect.bottom + GAP;
@@ -89,7 +102,7 @@
 
 	$effect(() => {
 		// rerun when positioning inputs change
-		position;
+		positionProp;
 		align;
 		show;
 

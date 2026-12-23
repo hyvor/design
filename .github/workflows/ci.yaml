@@ -21,6 +21,7 @@ jobs:
         run: |
           npm ci
           npm run check
+          npm test
       - name: Check Icons
         working-directory: icons
         run: |

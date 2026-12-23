@@ -20,7 +20,7 @@
 
 	<div class="message-wrap">
 		{#if typeof toast.message === 'string' || toast.message === null}
-			{@html toast.message}
+			{toast.message}
 		{:else}
 			<toast.message {toast} />
 		{/if}

@@ -101,24 +101,16 @@
 	language="js"
 />
 
-<h2 id="components">HTML and Components</h2>
-
-<p>The toast message can contain HTML code.</p>
-
-<CodeBlock
-	code={`
-    toast.success('<strong>Success</strong> toast');
-`}
-	language="js"
-/>
-
-<CodeResult>
-	<Button onclick={() => toast.success('<strong>Success</strong> toast')}>Toast with HTML</Button>
-</CodeResult>
+<h2 id="components">Text and Components</h2>
 
 <p>
-	You can also pass a svelte component as the message. A <code>toast</code> prop will be passed to the
-	component. You can use it to close the toast.
+	String messages are rendered as plain text, so it is safe to include user input or server
+	responses in them.
+</p>
+
+<p>
+	For rich content, pass a svelte component as the message. A <code>toast</code> prop will be passed to
+	the component. You can use it to close the toast.
 </p>
 
 <CodeBlock

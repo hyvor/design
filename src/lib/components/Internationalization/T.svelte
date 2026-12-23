@@ -3,6 +3,7 @@
 	import { getContext, onMount, tick, getAllContexts, type Component, hydrate } from 'svelte';
 	import { InternationalizationService } from './i18n.js';
 	import { getMessage as getMessageBase } from './t.js';
+	import { escapeHtml } from './escape.js';
 
 	type ComponentDeclaration = {
 		element?: string;
@@ -23,13 +24,17 @@
 
 	let hasComponentParams = false;
 
+	function escapeParam(value: PrimitiveType): PrimitiveType {
+		return typeof value === 'string' ? escapeHtml(value) : value;
+	}
+
 	function getElementFunc(el: string, props: Record<string, any> = {}) {
 		return (chunks: string | string[]) => {
 			const children = typeof chunks === 'string' ? chunks : chunks.join('');
 			let propsStr = '';
 			for (let [propKey, propValue] of Object.entries(props)) {
 				if (typeof propValue === 'string' || typeof propValue === 'number') {
-					propsStr += ` ${propKey}="${propValue}"`;
+					propsStr += ` ${propKey}="${escapeHtml(String(propValue))}"`;
 				} else if (typeof propValue === 'boolean' && propValue) {
 					propsStr += ` ${propKey}`;
 				}
@@ -60,7 +65,7 @@
 					newValue = getElementFunc((value as any).element as string, (value as any).props || {});
 				}
 			} else {
-				newValue = value as PrimitiveType;
+				newValue = escapeParam(value as PrimitiveType);
 			}
 			retParams[key] = newValue;
 		}
@@ -102,7 +107,7 @@
 					newValue = getElementFunc((value as any).element as string, (value as any).props || {});
 				}
 			} else {
-				newValue = value as PrimitiveType;
+				newValue = escapeParam(value as PrimitiveType);
 			}
 			retParams[key] = newValue;
 		}

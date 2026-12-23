@@ -1,3 +1,8 @@
+## 2.3.0
+
+- BREAKING: `toast` string messages are now rendered as text instead of HTML, to prevent accidental XSS from the calling-side. Use a Svelte component as the message for rich content.
+- BREAKING: `<T>` now escapes string params and element attribute values.
+
 ## 2.2.0
 
 - BREAKING: removed landing page components from `@hyvor/design/marketing`: `Footer`, `FooterLinkList`, `Hero`, `FeatureSplit`, `Testimonials`, `FullTrialSignup`, `SpotlightSplit`, `LogoStrip`, `FAQ`, `AllFeaturesAccordion`, `AllFeaturesAccordionFeature`, `Seal`, `GdprSeal`, `CcpaSeal`, `SsoSeal`, `IsoSeal`, `Document`. They now live in hyvor/core with the marketing pages.
